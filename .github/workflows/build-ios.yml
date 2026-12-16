@@ -75,8 +75,10 @@ jobs:
       - name: Package unsigned .ipa for AltStore
         run: |
           mkdir -p build/ipa/Payload
-          APP_PATH=$(find src-tauri/gen/apple ~/Library/Developer/Xcode/DerivedData -name "Soundy.app" -path "*iphoneos*" 2>/dev/null | head -n 1)
-          cp -R "$APP_PATH" build/ipa/Payload/
+          APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData src-tauri/gen/apple -name "Soundy" -type f -path "*/Soundy.app/Soundy" 2>/dev/null | head -n 1 | xargs -r dirname)
+          echo "Packaging real .app bundle from: $APP_PATH"
+          cp -RL "$APP_PATH" build/ipa/Payload/Soundy.app
+          test -f build/ipa/Payload/Soundy.app/Soundy
           cd build/ipa
           zip -qry ../Soundy-unsigned.ipa Payload
           ls -lh ../Soundy-unsigned.ipa
