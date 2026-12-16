@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-search-zvuk-tracks"
+description = "Enables the search_zvuk_tracks command without any pre-configured scope."
+commands.allow = ["search_zvuk_tracks"]
+
+[[permission]]
+identifier = "deny-search-zvuk-tracks"
+description = "Denies the search_zvuk_tracks command without any pre-configured scope."
+commands.deny = ["search_zvuk_tracks"]

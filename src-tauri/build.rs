@@ -1,0 +1,40 @@
+fn main() {
+    println!("cargo:rerun-if-changed=../build/shell/index.html");
+    println!("cargo:rerun-if-changed=tauri.conf.json");
+    tauri_build::try_build(
+        tauri_build::Attributes::new().app_manifest(
+            tauri_build::AppManifest::new().commands(&[
+                "account_request",
+                "win_minimize",
+                "win_toggle_maximize",
+                "win_toggle_fullscreen",
+                "win_close",
+                "win_is_maximized",
+                "desktop_startup_settings",
+                "set_desktop_startup_setting",
+                "desktop_window_hidden",
+                "minimize_window",
+                "toggle_maximize",
+                "close_window",
+                "get_user_playlists",
+                "get_user_settings",
+                "get_home_modern",
+                "get_home_releases",
+                "get_home_artists",
+                "get_cached_lyrics",
+                "save_cached_lyrics",
+                "proxy_fetch",
+                "save_network_proxy",
+                "search_vk_tracks",
+                "search_zvuk_tracks",
+                "set_app_window_icon",
+                "resolve_yandex_stream",
+                "start_audio_relay",
+                "send_windows_notification",
+                "set_discord_activity",
+                "clear_discord_activity",
+            ]),
+        ),
+    )
+    .expect("failed to run tauri-build");
+}

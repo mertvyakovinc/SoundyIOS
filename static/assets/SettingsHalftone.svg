@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#fff"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+    </linearGradient>
+    <mask id="softFade">
+      <rect width="1200" height="800" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <path d="M210 800 820 800 1200 350 1200 800Z" fill="url(#dots)" mask="url(#softFade)"/>
+  <path d="M770 0 1200 0 1200 235Z" fill="url(#dots)" opacity=".36"/>
+</svg>

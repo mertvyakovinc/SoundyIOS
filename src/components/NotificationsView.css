@@ -1,0 +1,180 @@
+.notifications-cutout {
+  --notifications-motion: calc(250ms * var(--soundy-motion, 1));
+  position: absolute;
+  z-index: 24;
+  inset-block-end: 0;
+  inset-inline-end: 8px;
+  width: min(360px, calc(100% - 16px));
+  height: min(380px, 100%);
+  box-sizing: border-box;
+  padding: 12px 12px 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--soundy-theme-window, #080808);
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--notifications-motion) cubic-bezier(.4, 0, .35, 1),
+    visibility 0s linear var(--notifications-motion);
+}
+
+.main-workspace {
+  --notifications-width: clamp(320px, 28vw, 400px);
+}
+
+.soundy-window:not([data-handheld]) .main-workspace.with-notifications-panel > .main-card-surface {
+  width: calc(100% - var(--notifications-width) - 12px);
+  transition-delay: 0s;
+}
+
+.soundy-window:not([data-handheld]) .notifications-cutout {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: var(--notifications-width);
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--custom-soundy-radius, 26px);
+  background: var(--soundy-theme-surface, #090909);
+  box-shadow: none;
+  overflow: hidden;
+  transform: translateX(calc(var(--notifications-width) + 24px));
+  opacity: 0;
+  transition: transform var(--settings-slide, 420ms) var(--settings-easing, cubic-bezier(.22, 1, .36, 1)),
+              opacity 220ms ease,
+              visibility 0s linear var(--settings-slide, 420ms);
+}
+
+.soundy-window:not([data-handheld]) .notifications-cutout[data-open] {
+  transform: translateX(0);
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.soundy-window:not([data-handheld]) .notifications-view {
+  background: transparent;
+  padding: 20px;
+}
+
+.notifications-cutout[data-open] {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.notifications-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--soundy-theme-card, #202020);
+  color: var(--soundy-theme-text, #f5f5f5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notifications-cutout { transition: none; }
+}
+
+.notifications-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.notifications-header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(14px, 4vw, 19px);
+  letter-spacing: -.035em;
+}
+
+.notifications-header button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+.notifications-header button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.notifications-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notifications-list li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--custom-soundy-radius, 12px);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.notifications-status {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.notifications-list time,
+.notifications-empty {
+  color: var(--soundy-theme-muted, #aaa);
+}
+
+.notifications-list time { font-size: 12px; }
+
+.notifications-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.notifications-empty p { margin: 0; }
+
+.dock-notifications-btn { position: relative; }
+
+.dock-notifications-dot {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--soundy-theme-accent, currentColor);
+  pointer-events: none;
+}

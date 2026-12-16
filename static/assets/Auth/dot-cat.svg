@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" fill="none">
+  <defs>
+    <clipPath id="cat">
+      <path d="M140 336c0-91 74-165 165-165h110c91 0 165 74 165 165v127c0 104-84 188-188 188H328c-104 0-188-84-188-188V336Z"/>
+      <path d="m161 219 9-145c2-29 36-41 56-20l116 120-181 45Zm274-45L553 55c20-21 54-9 56 20l9 145-183-46Z"/>
+      <path d="M145 442c-57-12-91 15-91 59 0 51 39 81 110 67l-19-126Zm430 0c57-12 91 15 91 59 0 51-39 81-110 67l19-126Z"/>
+      <path d="M247 384c-19-20-48-20-67 0m317 0c-19-20-48-20-67 0" stroke="#000" stroke-width="1"/>
+    </clipPath>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="3.15" fill="#F4F4F4"/>
+    </pattern>
+    <radialGradient id="fade" cx="50%" cy="47%" r="65%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="soft">
+      <rect width="720" height="720" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#cat)" mask="url(#soft)">
+    <rect width="720" height="720" fill="url(#dots)"/>
+  </g>
+  <g fill="#080808">
+    <path d="M266 311c-30-31-78-23-94 15 31-13 58-5 80 17l14-32Zm188 0c30-31 78-23 94 15-31-13-58-5-80 17l-14-32Z"/>
+    <path d="M319 410c18-14 44-14 62 0l-31 28-31-28Z"/>
+    <path d="M350 439h16c-1 16-7 24-16 24s-15-8-16-24h16Z"/>
+    <path d="M313 457c20 17 42 17 63 0 21 17 43 17 63 0-11 38-34 57-63 57s-52-19-63-57Z"/>
+  </g>
+  <g fill="none" stroke="#080808" stroke-linecap="round" stroke-width="6">
+    <path d="m328 444-46-8m47 23-62 7m125-22 46-8m-47 23 62 7"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "build": {
+    "frontendDist": "../build/web"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Soundy",
+        "url": "index.html"
+      }
+    ]
+  },
+  "bundle": {
+    "iOS": {
+      "minimumSystemVersion": "15.0"
+    }
+  }
+}

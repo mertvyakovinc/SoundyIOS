@@ -1,0 +1,35 @@
+{
+  "name": "Soundy",
+  "subtitle": "Музыкальный плеер без ограничений",
+  "description": "Официальный источник Soundy для AltStore и SideStore.",
+  "iconURL": "https://soundy.space/desktop/assets/AppIcon-128.png",
+  "headerURL": "https://soundy.space/desktop/assets/AppIcon-128.png",
+  "website": "https://soundy.space",
+  "tintColor": "#111113",
+  "featuredApps": [
+    "com.soundy.desktop"
+  ],
+  "apps": [
+    {
+      "name": "Soundy",
+      "bundleIdentifier": "com.soundy.desktop",
+      "developerName": "Soundy",
+      "subtitle": "Музыкальный клиент для iOS",
+      "localizedDescription": "Soundy для iOS: Моя волна, синхронизированные тексты песен, чарты, комнаты и АФК-режим.",
+      "iconURL": "https://soundy.space/desktop/assets/AppIcon-128.png",
+      "tintColor": "#111113",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.0.12",
+          "date": "2026-12-16",
+          "localizedDescription": "Первый порт Soundy на iOS для AltStore: фоновое воспроизведение, тексты песен, Моя волна и АФК-режим.",
+          "downloadURL": "https://soundy.space/ios/Soundy-unsigned.ipa",
+          "size": 0,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}

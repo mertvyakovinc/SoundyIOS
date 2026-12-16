@@ -1,0 +1,52 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "remote": {
+    "urls": [
+      "https://soundy.space/*",
+      "https://soundy.space/desktop/*"
+    ]
+  },
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-is-maximized",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-is-fullscreen",
+    "opener:default",
+    "allow-account-request",
+    "allow-win-minimize",
+    "allow-win-toggle-maximize",
+    "allow-win-toggle-fullscreen",
+    "allow-win-close",
+    "allow-win-is-maximized",
+    "allow-desktop-startup-settings",
+    "allow-set-desktop-startup-setting",
+    "allow-desktop-window-hidden",
+    "allow-minimize-window",
+    "allow-toggle-maximize",
+    "allow-close-window",
+    "allow-get-user-playlists",
+    "allow-get-user-settings",
+    "allow-get-home-modern",
+    "allow-get-home-releases",
+    "allow-get-home-artists",
+    "allow-get-cached-lyrics",
+    "allow-save-cached-lyrics",
+    "allow-proxy-fetch",
+    "allow-save-network-proxy",
+    "allow-search-vk-tracks",
+    "allow-search-zvuk-tracks",
+    "allow-set-app-window-icon",
+    "allow-resolve-yandex-stream",
+    "allow-start-audio-relay",
+    "allow-send-windows-notification",
+    "allow-set-discord-activity",
+    "allow-clear-discord-activity"
+  ]
+}

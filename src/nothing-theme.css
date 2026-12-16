@@ -1,0 +1,99 @@
+/* Nothing OS Dot-Matrix typography & subtle dot accents (toggled via Settings -> Material Design 3 -> Точечный шрифт Nothing) */
+
+@font-face {
+  font-family: "Ndot77";
+  src: url("./assets/Ndot77-Cyrillic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.soundy-window[data-nothing-dots] {
+  --nothing-display: "Ndot77", ui-monospace, monospace;
+  --nothing-red: #d71921;
+}
+
+/* Restraint: Nothing dot-matrix on headings, section titles, artist title & player timecodes */
+.soundy-window[data-nothing-dots] :is(
+  .main-headline,
+  .home-recent-heading,
+  .home-recent-history,
+  .section-title,
+  .global-charts-title-block h2,
+  .global-chart-card-title,
+  .soundy-search-heading h2,
+  .playlist-main-title,
+  .soundy-profile-title-row h1,
+  .settings-main-title,
+  .soundy-pref-header h2,
+  .soundy-dialog-title,
+  .soundy-chat-header h1,
+  .search-page-title,
+  .artist-name,
+  .artist-catalog-identity h1,
+  .artist-catalog-section-head h2,
+  [class*="artist-catalog"] :is(h1, h2)
+) {
+  font-family: var(--nothing-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  letter-spacing: 0.04em;
+  word-spacing: 0.18em;
+}
+
+.soundy-window[data-nothing-dots] .main-headline {
+  font-size: clamp(24px, 2.6vw, 30px) !important;
+  letter-spacing: 0.05em;
+  word-spacing: 0.22em;
+}
+
+.soundy-window[data-nothing-dots] :is(
+  .top-time-label,
+  .fs-time-label
+) {
+  font-family: var(--nothing-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Subtle Nothing red dot indicator on active dock tab & notifications */
+.soundy-window[data-nothing-dots] .bottom-nav-dock .dock-nav-btn {
+  position: relative;
+}
+
+.soundy-window[data-nothing-dots] .bottom-nav-dock .dock-nav-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--nothing-red);
+  box-shadow: 0 0 8px var(--nothing-red);
+}
+
+.soundy-window[data-nothing-dots] .dock-notifications-dot {
+  background: var(--nothing-red);
+  box-shadow: 0 0 8px rgba(215, 25, 33, 0.7);
+}
+
+/* Crisp dot-matrix perforation mask over mix covers (preserves sharp artwork pixels) */
+.soundy-window[data-nothing-dots] .vibe-card-covers {
+  background: #08080a;
+}
+
+.soundy-window[data-nothing-dots] .vibe-card-art {
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 74%, transparent 84%);
+  mask-image: radial-gradient(circle closest-side, #000 74%, transparent 84%);
+  -webkit-mask-size: 8px 8px;
+  mask-size: 8px 8px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}

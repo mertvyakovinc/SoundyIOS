@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/assets/AppIcon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#080808" />
+    <title>Soundy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@400..800&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <script>
+      // Global error reporting
+      window.onerror = function(msg, url, line, col, error) {
+        console.error("Soundy Error:", msg, error);
+      };
+
+      // Disable ПКМ (Right-Click Context Menu) across the entire app
+      window.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+
+      // Disable browser drag-and-drop
+      window.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+
+      // Disable browser reload shortcuts
+      window.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey && (e.key === 'r' || e.key === 'R' || e.key === 'u' || e.key === 'U')) || e.key === 'F5') {
+          e.preventDefault();
+        }
+      }, { capture: true });
+    </script>
+    <style>
+      @font-face {
+        font-family: 'SF Pro Display';
+        src: url('/assets/Fonts/SF-Pro-Display-Regular.otf') format('opentype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'SF Pro Display';
+        src: url('/assets/Fonts/SF-Pro-Display-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'SF Pro Display';
+        src: url('/assets/Fonts/SF-Pro-Display-Bold.otf') format('opentype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'SF Pro Display';
+        src: url('/assets/Fonts/SF-Pro-Display-Heavy.otf') format('opentype');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'SF Pro Rounded';
+        src: url('/assets/Fonts/SF-Pro-Rounded-Regular.otf') format('opentype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'SF Pro Rounded';
+        src: url('/assets/Fonts/SF-Pro-Rounded-Medium.otf') format('opentype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'SF Pro Rounded';
+        src: url('/assets/Fonts/SF-Pro-Rounded-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'SF Pro Rounded';
+        src: url('/assets/Fonts/SF-Pro-Rounded-Bold.otf') format('opentype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+        outline: none;
+        text-rendering: optimizeLegibility;
+      }
+      html, body, #root {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #000000;
+        color: #ffffff;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        text-rendering: optimizeLegibility;
+      }
+      ::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
+        display: none;
+      }
+      *:focus {
+        outline: none;
+      }
+
+      .soundy-startup {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 24px;
+        background: #000;
+        transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      }
+
+      .soundy-startup.is-leaving {
+        pointer-events: none;
+        background: transparent;
+      }
+
+      .soundy-startup.is-fade-out {
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .soundy-startup.is-leaving .soundy-startup-track {
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .soundy-startup img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+      }
+
+      .soundy-startup-track {
+        width: 72px;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #292929;
+      }
+
+      .soundy-startup-track::after {
+        display: block;
+        width: 27px;
+        height: 100%;
+        border-radius: inherit;
+        background: #e8e8e8;
+        animation: soundy-startup-slide 1.35s ease-in-out infinite alternate;
+        content: "";
+      }
+
+      @keyframes soundy-startup-slide {
+        from { transform: translateX(0); }
+        to { transform: translateX(45px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .soundy-startup-track::after {
+          transform: translateX(22px);
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div class="soundy-startup" role="status" aria-label="Загрузка Soundy">
+      <img src="/assets/nav_logo_hires.png" width="64" height="64" alt="" />
+      <div class="soundy-startup-track" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

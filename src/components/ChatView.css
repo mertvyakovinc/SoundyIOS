@@ -1,0 +1,569 @@
+.surface-scroll-area--chat {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.surface-scroll-area--chat > .view-transition-container {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.soundy-chat {
+  --chat-inset: clamp(14px, 2vw, 25px);
+  --chat-surface: color-mix(in srgb, currentColor 5%, transparent);
+  --chat-hover: color-mix(in srgb, currentColor 10%, transparent);
+  --chat-muted: var(--soundy-theme-muted, #aaa);
+  display: grid;
+  grid-template-columns: minmax(190px, 244px) minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  color: var(--soundy-theme-text, #f3f3f3);
+}
+.soundy-chat button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background-color: transparent;
+  transition: background-color var(--soundy-feedback, 160ms) ease;
+}
+.soundy-chat button:enabled:hover,
+.soundy-chat button:focus-visible { background-color: var(--chat-hover); }
+.soundy-chat button:disabled { cursor: default; opacity: .4; }
+.soundy-chat-sidebar { padding: 18px 12px; overflow: auto; background-color: var(--chat-surface); }
+.soundy-chat-sidebar h2 { font-size: 19px; margin: 0 8px 14px; }
+.soundy-chat-room {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  text-align: start;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+.soundy-chat-room[aria-pressed="true"] { background-color: var(--chat-hover); }
+.soundy-chat-room > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; font-size: 13px; }
+.soundy-chat-room small { display: block; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--chat-muted); font-size: 11px; }
+.soundy-chat-online h3 { margin: 20px 8px 6px; color: var(--chat-muted); font-size: 12px; }
+.soundy-chat-main, .soundy-chat-thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.soundy-chat-thread { flex: 1; }
+.soundy-chat-header { display: flex; align-items: center; gap: 10px; min-height: 65px; padding: 10px var(--chat-inset); }
+.soundy-chat-header h1 { font-size: 19px; margin: 0 0 2px; overflow-wrap: anywhere; }
+.soundy-chat-header small { font-size: 12px; color: var(--chat-muted); }
+.soundy-chat-streak { margin-inline-start: auto; padding: 6px 9px; border-radius: 9px; background: var(--chat-surface); white-space: nowrap; font-size: 13px; }
+.soundy-chat-avatar { position: relative; display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--chat-hover); font-size: 13px; }
+.soundy-chat-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.soundy-chat-avatar i { position: absolute; width: 8px; height: 8px; right: 0; bottom: 0; border-radius: 50%; background: #35c979; }
+.soundy-chat-avatar i[data-presence="idle"] { background: #e9af48; }
+.soundy-chat-avatar i[data-presence="dnd"] { background: #ec6468; }
+.soundy-chat-messages { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--chat-inset) 12px; scrollbar-width: thin; }
+.soundy-chat-date, .soundy-chat-empty { margin: 12px 0; text-align: center; color: var(--chat-muted); font-size: 12px; }
+.soundy-chat-message { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: start; gap: 10px; margin-top: 13px; }
+.soundy-chat-message[data-grouped] { margin-top: 4px; }
+.soundy-chat-author-avatar { padding: 0; border-radius: 50%; }
+.soundy-chat-message-body { grid-column: 2; min-width: 0; }
+.soundy-chat-author { display: block; margin: 2px 0 5px 4px; font-size: 12px; font-weight: 400; color: var(--chat-muted); }
+.soundy-chat-author :is(strong, b) { font-weight: 400; color: inherit; }
+.soundy-chat-bubble-row { display: flex; align-items: end; gap: 6px; }
+.soundy-chat-bubble {
+  min-width: 0;
+  max-width: min(530px, 100%);
+  background: var(--chat-surface);
+  border-radius: 15px 15px 15px 5px;
+  padding: 8px 11px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.soundy-chat-bubble p { display: inline; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.soundy-chat-bubble time { display: inline-block; margin-inline-start: 10px; color: var(--chat-muted); font-size: 10px; white-space: nowrap; }
+.soundy-chat-quote { display: grid; gap: 1px; min-width: 0; padding-inline-start: 8px; box-shadow: inset 2px 0 color-mix(in srgb, currentColor 28%, transparent); font-size: 11px; margin-block-end: 4px; }
+.soundy-chat-quote span { color: var(--chat-muted); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.soundy-chat-message-actions { display: flex; flex: none; border-radius: 14px; opacity: 0; background: var(--chat-surface); transition: opacity var(--soundy-feedback, 160ms) ease; }
+.soundy-chat-message:is(:hover, :focus-within) .soundy-chat-message-actions { opacity: 1; }
+.soundy-chat-message-actions button, .soundy-chat-composer button { display: grid; place-items: center; border-radius: 10px; width: 34px; min-height: 34px; flex: none; padding: 0; }
+.soundy-chat svg { width: 17px; height: 17px; }
+.soundy-chat-shared-track { display: flex; align-items: center; gap: 9px; padding: 6px; margin-block: 4px; text-align: start; border-radius: 9px; max-width: 100%; }
+.soundy-chat-shared-track img { width: 40px; height: 40px; border-radius: 7px; object-fit: cover; }
+.soundy-chat-shared-track span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.soundy-chat-shared-track small { color: var(--chat-muted); }
+.soundy-chat-composer { position: relative; padding: 8px var(--chat-inset) 13px; }
+.soundy-chat-input-row, .soundy-chat-draft-extra { display: flex; align-items: center; gap: 6px; background-color: var(--chat-surface); border-radius: 12px; padding: 4px 6px; }
+.soundy-chat-draft-extra { justify-content: space-between; margin-block-end: 4px; padding-inline-start: 10px; font-size: 13px; }
+.soundy-chat-input-row textarea,
+.soundy-ios-emoji-input { flex: 1; min-width: 0; resize: none; min-height: 32px; max-height: 112px; overflow-y: auto; border: 0; padding: 7px 4px; background: transparent; color: inherit; font: inherit; font-size: 13px; line-height: 1.38; outline: none; word-break: break-word; white-space: pre-wrap; }
+.soundy-ios-emoji-input:empty::before { content: attr(data-placeholder); color: rgba(255, 255, 255, 0.42); pointer-events: none; }
+.soundy-ios-emoji-input-img { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.24em; margin: 0 1px; pointer-events: none; }
+.soundy-chat-feedback { color: var(--chat-muted); font-size: 12px; margin: 0 0 5px; }
+.soundy-chat .soundy-chat-send:enabled { color: var(--soundy-theme-accent, #fff); }
+.soundy-chat-show-rooms { display: none; }
+.soundy-chat-signin { padding: 24px; }
+
+@media (hover: none) { .soundy-chat-message-actions { opacity: 1; } }
+@media (max-width: 760px) {
+  .soundy-chat { grid-template-columns: minmax(0, 1fr); }
+  .soundy-chat:not([data-show-rooms]) .soundy-chat-sidebar,
+  .soundy-chat[data-show-rooms] .soundy-chat-main { display: none; }
+  .soundy-chat-show-rooms { display: block; align-self: start; padding: 9px var(--chat-inset); }
+}
+[data-handheld] .surface-scroll-area--chat { padding: 0; }
+
+/* Listening Rooms */
+.soundy-rooms-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+.soundy-rooms-panel .soundy-chat-header > div {
+  display: grid;
+  gap: 2px;
+}
+.soundy-rooms-panel .soundy-chat-header small {
+  color: var(--chat-muted);
+  font-size: 12.5px;
+}
+.soundy-rooms-panel.soundy-rooms-active {
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+}
+.soundy-rooms-body {
+  overflow-y: auto;
+  padding: 16px var(--chat-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.soundy-rooms-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 69, 58, 0.14);
+  color: #ff6961;
+  font-size: 13px;
+}
+.soundy-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.soundy-room-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--chat-surface);
+  border: 1px solid var(--chat-line);
+}
+.soundy-room-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.soundy-room-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--chat-muted);
+  line-height: 1.4;
+}
+.soundy-room-card input[type="text"] {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--chat-line);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+.soundy-room-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--chat-muted);
+  cursor: pointer;
+}
+.soundy-room-btn-primary,
+.soundy-room-btn-secondary,
+.soundy-room-btn-leave,
+.soundy-room-refresh,
+.soundy-room-code-pill {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.soundy-room-btn-primary {
+  background: var(--soundy-theme-accent, #ffffff);
+  color: #111111;
+}
+.soundy-room-btn-secondary,
+.soundy-room-refresh,
+.soundy-room-code-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+}
+.soundy-room-btn-leave {
+  background: rgba(255, 69, 58, 0.18);
+  color: #ff6961;
+}
+.soundy-room-btn-primary:disabled,
+.soundy-room-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.soundy-rooms-public-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.soundy-rooms-public-head h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.soundy-rooms-empty {
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--chat-muted);
+}
+.soundy-rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.soundy-room-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--chat-surface);
+  border: 1px solid var(--chat-line);
+}
+.soundy-room-item-cover {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.soundy-room-item-meta {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.soundy-room-item-meta strong,
+.soundy-room-item-meta small {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.soundy-room-item-meta small {
+  color: var(--chat-muted);
+  font-size: 12px;
+}
+.soundy-room-active-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.soundy-room-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.soundy-room-now-playing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px var(--chat-inset) 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--chat-surface);
+  border: 1px solid var(--chat-line);
+}
+.soundy-room-np-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.soundy-room-np-info {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.soundy-room-np-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--soundy-theme-accent, #a78bfa);
+}
+.soundy-room-np-info strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.soundy-room-np-info small {
+  font-size: 12px;
+  color: var(--chat-muted);
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.soundy-room-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px var(--chat-inset) 4px;
+}
+.soundy-room-member-chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chat-surface);
+  color: var(--chat-muted);
+}
+.soundy-room-member-chip.is-host {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Fix room chat bubble layout (no avatar grid column in ListeningRoomsPanel) */
+.soundy-rooms-panel .soundy-chat-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 10px;
+}
+.soundy-rooms-panel .soundy-chat-message[data-own] {
+  align-items: flex-end;
+}
+.soundy-rooms-panel .soundy-chat-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 100%;
+}
+.soundy-rooms-panel .soundy-chat-message[data-own] .soundy-chat-bubble-row {
+  flex-direction: row-reverse;
+}
+.soundy-rooms-panel .soundy-chat-bubble {
+  width: fit-content;
+  max-width: min(530px, 78vw);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.soundy-rooms-panel .soundy-chat-message[data-own] .soundy-chat-bubble {
+  border-radius: 15px 15px 5px 15px;
+  background: color-mix(in srgb, var(--soundy-theme-accent, #a78bfa) 18%, var(--chat-surface));
+}
+.soundy-rooms-panel .soundy-chat-author {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+}
+.soundy-rooms-panel .soundy-chat-author time {
+  margin-inline-start: 0;
+}
+.soundy-rooms-panel .soundy-chat-bubble p {
+  display: block;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Room chat photo attachments & lightbox */
+.soundy-room-chat-image-btn {
+  display: block;
+  padding: 0;
+  margin: 2px 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: transparent;
+  cursor: zoom-in;
+  max-width: 100%;
+}
+.soundy-room-chat-image-btn:hover,
+.soundy-room-chat-image-btn:focus-visible {
+  background-color: transparent !important;
+}
+.soundy-room-chat-image {
+  display: block;
+  max-width: min(320px, 100%);
+  max-height: 280px;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.soundy-room-image-draft-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.soundy-room-image-draft-info span {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.soundy-room-image-draft-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.soundy-room-attach-btn {
+  color: var(--chat-muted);
+}
+.soundy-room-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+}
+.soundy-room-lightbox img {
+  max-width: min(92vw, 1100px);
+  max-height: 88vh;
+  border-radius: 12px;
+  object-fit: contain;
+  cursor: default;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.soundy-room-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.soundy-room-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* iOS Emojis, Picker & Reactions */
+.soundy-ios-emoji {
+  display: inline-block;
+  vertical-align: -0.22em;
+  width: 1.25em;
+  height: 1.25em;
+  object-fit: contain;
+  user-select: none;
+}
+.soundy-emoji-picker {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: var(--chat-inset);
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(8, 34px);
+  gap: 4px;
+  padding: 8px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--soundy-theme-surface, #161618) 90%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.soundy-emoji-picker.compact {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  grid-template-columns: repeat(8, 30px);
+  padding: 5px 6px;
+  border-radius: 14px;
+}
+.soundy-emoji-picker-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+.soundy-emoji-picker.compact .soundy-emoji-picker-btn {
+  width: 30px;
+  height: 30px;
+}
+.soundy-emoji-picker-btn:hover {
+  background: color-mix(in srgb, var(--chat-text) 12%, transparent);
+  transform: scale(1.12);
+}
+.soundy-chat-react-anchor {
+  position: relative;
+}
+.soundy-chat-react-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+}
+.soundy-rooms-panel .soundy-chat-message[data-own] .soundy-chat-react-popover {
+  left: auto;
+  right: 0;
+}
+.soundy-chat-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.soundy-chat-reaction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chat-text) 9%, transparent);
+  color: var(--chat-text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.soundy-chat-reaction-pill:hover {
+  background: color-mix(in srgb, var(--chat-text) 16%, transparent);
+}
+.soundy-chat-reaction-pill.active {
+  background: color-mix(in srgb, var(--soundy-theme-accent, #a78bfa) 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--soundy-theme-accent, #a78bfa) 55%, transparent);
+}

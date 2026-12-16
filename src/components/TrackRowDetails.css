@@ -1,0 +1,95 @@
+.track-row-time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.track-row-source {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  shape-rendering: geometricPrecision;
+}
+span.track-row-source {
+  background-color: currentColor;
+  mask: var(--track-source-mark) center / contain no-repeat;
+}
+
+.track-row-duration {
+  font-variant-numeric: tabular-nums;
+  color: var(--search-muted);
+  font-size: 12px;
+}
+
+.soundy-ai-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.soundy-explicit-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+  vertical-align: middle;
+}
+
+.soundy-explicit-badge--inline {
+  margin-left: 5px;
+  transform: translateY(-0.5px);
+}
+
+.soundy-ai-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+  margin-top: 2px;
+}
+
+:is(.soundy-search-page, .artist-album-page) .track-row-menu {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--soundy-feedback, 180ms) ease;
+}
+
+:is(.soundy-search-page, .artist-album-page) .track-row-menu:is(:hover, :focus-visible) {
+  background-color: var(--search-surface);
+}
+
+[data-handheld] :is(.soundy-search-page, .artist-album-page) .track-row-menu {
+  width: 44px;
+  height: 44px;
+}

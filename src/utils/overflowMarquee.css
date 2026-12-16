@@ -1,0 +1,14 @@
+[data-overflow-fade="end"] {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%) !important;
+}
+
+[data-overflow-fade="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%) !important;
+}
+
+[data-overflow-fade="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 100%) !important;
+}

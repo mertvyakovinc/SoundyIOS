@@ -1,0 +1,42 @@
+/* Search Page Header Bar */
+.search-page-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: none !important;
+  outline: none !important;
+  border-radius: 20px;
+  padding: 8px 16px;
+  width: 100%;
+  max-width: 480px;
+  margin-left: 12px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-page-bar:focus-within {
+  background: rgba(255, 255, 255, 0.12);
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.search-page-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.search-page-input::placeholder {
+  color: #636366;
+}
+
+.search-page-initial {
+  margin-top: 24px;
+  max-width: 680px;
+}

@@ -1,0 +1,13 @@
+{
+  "build": {
+    "frontendDist": "../build/web"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Soundy",
+        "url": "index.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,355 @@
+.afk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07080a;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+  opacity: 0;
+  animation: afkFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.afk-overlay.is-closing {
+  animation: afkFadeOut 0.26s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes afkFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes afkFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.afk-overlay .liquid-bg-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.afk-vfx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.afk-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 32% 52%, rgba(7, 8, 10, 0.08) 0%, rgba(7, 8, 10, 0.48) 70%, rgba(7, 8, 10, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Quiet corner clock */
+.afk-top-bar {
+  position: fixed;
+  top: 28px;
+  left: 36px;
+  right: 36px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.afk-clock-block {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.afk-clock-time {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.afk-clock-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.44);
+  text-transform: capitalize;
+}
+
+.afk-close-btn {
+  pointer-events: auto;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.18s ease;
+}
+
+.afk-overlay.is-awake .afk-close-btn {
+  opacity: 1;
+}
+
+.afk-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.afk-stage {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 88vw);
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 108px);
+  animation: afkBurnInDrift 54s ease-in-out infinite;
+}
+
+.afk-stage.no-lyrics {
+  grid-template-columns: minmax(280px, 380px);
+  justify-content: center;
+}
+
+@keyframes afkBurnInDrift {
+  0%, 100% { transform: translate3d(0px, 0px, 0); }
+  25% { transform: translate3d(8px, -6px, 0); }
+  50% { transform: translate3d(-6px, 8px, 0); }
+  75% { transform: translate3d(-8px, -5px, 0); }
+}
+
+.afk-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.afk-stage.no-lyrics .afk-left-col {
+  align-items: center;
+  text-align: center;
+}
+
+.afk-track-cover-wrap {
+  position: relative;
+  width: min(280px, 28vw);
+  aspect-ratio: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.afk-stage.no-lyrics .afk-track-cover-wrap {
+  width: min(300px, 34vw);
+}
+
+.afk-track-cover-wrap.is-paused {
+  transform: scale(0.93);
+  opacity: 0.72;
+}
+
+.afk-track-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.afk-track-meta {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.afk-stage.no-lyrics .afk-track-meta {
+  align-items: center;
+}
+
+.afk-track-title {
+  width: 100%;
+  font-size: clamp(20px, 2.1vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.96);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.afk-track-artist {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.afk-track-artist .track-artist-link {
+  color: inherit;
+}
+
+/* Hover-only minimal ghost controls */
+.afk-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  pointer-events: none;
+}
+
+.afk-overlay.is-awake .afk-controls,
+.afk-controls:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.afk-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  border: 0;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transform: none !important;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.afk-ctrl-btn:hover {
+  background: transparent !important;
+  color: #ffffff;
+  transform: none !important;
+}
+
+.afk-ctrl-btn:active {
+  opacity: 0.6;
+  transform: none !important;
+}
+
+.afk-ctrl-btn.primary {
+  width: 36px;
+  height: 36px;
+  background: transparent !important;
+  color: #ffffff;
+}
+
+.afk-ctrl-btn.primary:hover {
+  background: transparent !important;
+  opacity: 0.85;
+  transform: none !important;
+}
+
+.afk-ctrl-btn.primary:active {
+  opacity: 0.6;
+  transform: none !important;
+}
+
+/* Right column: airy FullscreenPlayer lyrics */
+.afk-lyrics-col {
+  position: relative;
+  height: min(74vh, 660px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  animation: afkLyricsEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.afk-lyrics-col .fs-lyrics-wrapper {
+  height: 100%;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.afk-lyrics-col .fs-lyric-line {
+  font-size: clamp(20px, 2.05vw, 26px);
+}
+
+@keyframes afkLyricsEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Razor-thin bottom viewport progress */
+.afk-bottom-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: height 0.18s ease;
+}
+
+.afk-bottom-progress:hover {
+  height: 6px;
+}
+
+.afk-bottom-progress-fill {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.25s linear;
+}
+
+@media (max-width: 820px) {
+  .afk-top-bar {
+    top: 18px;
+    left: 20px;
+    right: 20px;
+  }
+  .afk-stage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 90vw;
+  }
+  .afk-left-col {
+    align-items: center;
+    text-align: center;
+  }
+  .afk-track-cover-wrap {
+    width: min(190px, 48vw);
+  }
+  .afk-lyrics-col {
+    height: 38vh;
+  }
+}

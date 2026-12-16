@@ -1,0 +1,47 @@
+.track-properties-track {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.track-properties-track .soundy-cover-container {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.track-properties-track strong { display: block; overflow-wrap: anywhere; }
+.track-properties-track p,
+.track-properties-status { margin: 3px 0 0; color: var(--dialog-muted); font-size: 13px; }
+.track-properties-status { margin-top: 8px; }
+.track-properties h3 { margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+
+.track-properties-rows {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: var(--dialog-field);
+  font-size: 13px;
+}
+
+.track-properties-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+}
+
+.track-properties-rows > div + div {
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.track-properties-rows dd {
+  margin: 0;
+  color: var(--dialog-muted);
+  text-align: end;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}

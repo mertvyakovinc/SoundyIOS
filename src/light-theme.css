@@ -1,0 +1,191 @@
+.soundy-window[data-theme="light"] {
+  --soundy-theme-window: #f3f4f6;
+  --soundy-theme-surface: #fff;
+  --soundy-theme-card: #f1f2f4;
+  --soundy-theme-text: #191b20;
+  --soundy-theme-muted: #5e626b;
+  --soundy-theme-accent: #22252b;
+  --soundy-theme-on-accent: #fff;
+  --soundy-hover-layer: #22252b12;
+  --light-control-hover: #e4e6ea;
+  color-scheme: light;
+  background-color: var(--soundy-theme-window);
+  color: var(--soundy-theme-text);
+  accent-color: var(--soundy-theme-accent);
+}
+
+.soundy-window[data-theme="light"] :is(.main-card-surface, .bottom-nav-dock, .soundy-preferences) {
+  background-color: var(--soundy-theme-surface);
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] .artist-catalog-colorwash {
+  opacity: .14;
+}
+
+.soundy-window[data-theme="light"] .home-wave-background {
+  opacity: .32;
+}
+
+.soundy-window[data-theme="light"] .home-wave-background .liquid-bg-container {
+  background: transparent;
+}
+
+.soundy-window[data-theme="light"] .home-wave-background .liquid-bg-artwork {
+  filter: blur(clamp(8px, .75vw, 18px)) brightness(1.65) saturate(1.4);
+}
+
+.soundy-window[data-theme="light"] .home-wave-background .liquid-bg-fallback-artwork {
+  filter: blur(clamp(32px, 5vmin, 60px)) brightness(.85) saturate(1.4);
+}
+
+.soundy-window[data-theme="light"] .home-wave-background .liquid-bg-container::after {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 54%) 0 24%, transparent 58%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soundy-window[data-theme="light"] .home-wave-background[data-animated="true"] .liquid-bg-artwork {
+    animation: light-wave-drift calc(12s * var(--soundy-motion, 1)) ease-in-out infinite;
+  }
+
+  .soundy-window[data-theme="light"] .home-wave-background[data-animated="true"] .liquid-bg-fallback-artwork {
+    animation: light-wave-cover-drift calc(12s * var(--soundy-motion, 1)) ease-in-out infinite;
+  }
+}
+
+@keyframes light-wave-drift {
+  0%, 100% { transform: translate(-7%, -3%) scale(1.18); opacity: .76; }
+  50% { transform: translate(7%, 4%) scale(1.25); opacity: 1; }
+}
+
+@keyframes light-wave-cover-drift {
+  0%, 100% { transform: translate(-54%, -52%) rotate(-12deg); opacity: .76; }
+  50% { transform: translate(-46%, -48%) rotate(16deg); opacity: 1; }
+}
+
+.soundy-window[data-theme="light"] :is(.hero-soundy-logo, .dock-logo-img, .top-dock-logo-img, .mobile-home-logo) {
+  filter: brightness(0);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(
+  .main-headline, .section-title, .card-title, .item-title, .home-recent-heading, .recent-row-title,
+  .playlist-main-title, .playlist-hero-title, .playlist-author-row, .playlist-author-link,
+  .track-title-text, .library-empty-title, .presave-title,
+  .playlist-search-box input, .pure-play-icon
+) {
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(
+  .headline-sub, .headline-sub .highlight, .eyebrow-label, .counter-badge, .sub-link-muted,
+  .card-artist, .item-subtitle, .similar-current-artist, .recent-row-artist, .recent-row-dur, .recent-row-more,
+  .playlist-stats-text, .playlist-meta-stats, .playlist-desc-text, .playlist-description-text,
+  .playlist-search-box, .playlist-filter-empty, .track-artist-text, .index-num, .col-time,
+  .library-empty-sub, .presave-date-label, .presave-artist, .home-heading-arrow,
+  .tracklist-header-row, .col-num, .col-source, .btn-row-action, .lib-tab
+) {
+  color: var(--soundy-theme-muted);
+}
+
+.soundy-window[data-theme="light"] :is(.main-card-surface, .top-player-dock) .track-artist-link:is(:hover, :focus-visible) {
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(
+  .home-recent-col-card, .playlist-search-box, .create-artwork-box, .library-empty-icon, .source-badge-text
+) {
+  background-color: var(--soundy-theme-card);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(
+  .home-recent-row:hover, .home-recent-row.is-playing, .track-row:hover, .lib-tab:hover,
+  .playlist-search-box:focus-within, .home-vibe-card:hover
+) {
+  background-color: var(--light-control-hover);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(
+  .btn-glass-pill, .btn-glass-icon, .shelf-nav-arrow
+) {
+  background-color: var(--soundy-theme-card);
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(.btn-glass-pill, .btn-glass-icon, .shelf-nav-arrow):hover {
+  background-color: var(--light-control-hover);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(.btn-primary-pill, .btn-glass-pill.active, .lib-tab.active) {
+  background-color: var(--soundy-theme-accent);
+  color: var(--soundy-theme-on-accent);
+}
+
+.soundy-window[data-theme="light"] .main-card-surface :is(.btn-primary-pill, .btn-glass-pill.active, .lib-tab.active):hover {
+  background-color: #3b3e46;
+}
+
+.soundy-window[data-theme="light"] .top-player-dock :is(
+  .top-player-title, .top-dock-brand-name, .top-player-title:hover
+) {
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] .top-player-dock :is(
+  .top-player-artist, .top-player-quick-btn:not(.active), .top-caption-btn,
+  .top-modern-icon-btn, .top-modern-btn, .material-player-timeline, .top-dock-scrubber-time-badge
+) {
+  color: var(--soundy-theme-muted);
+}
+
+.soundy-window[data-theme="light"] .top-player-dock :is(.top-modern-btn.active, .top-modern-btn.play-pause-btn) {
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] .top-player-dock :is(
+  .top-modern-btn:not(.play-pause-btn), .top-modern-icon-btn, .top-player-quick-btn:not(.active)
+):hover,
+.soundy-window[data-theme="light"] .top-player-dock:not(.material-mini-player) .top-modern-btn.play-pause-btn:hover {
+  color: var(--soundy-theme-text) !important;
+}
+
+.soundy-window[data-theme="light"] .top-player-dock .top-dock-caption-capsule {
+  background-color: var(--soundy-theme-card);
+}
+
+.soundy-window[data-theme="light"] .top-player-dock :is(.top-modern-volume-track, .top-modern-inner-divider, .top-dock-bottom-scrubber) {
+  background-color: #d7d9de;
+}
+
+.soundy-window[data-theme="light"] .top-player-dock :is(.top-modern-volume-fill, .top-dock-scrubber-fill) {
+  background-color: var(--soundy-theme-accent);
+}
+
+.soundy-window[data-theme="light"] .bottom-nav-dock :is(.dock-nav-btn, .dock-util-btn) {
+  color: var(--soundy-theme-muted);
+}
+
+.soundy-window[data-theme="light"] .bottom-nav-dock :is(.dock-nav-btn, .dock-util-btn, .dock-btn-logo, .dock-profile-btn):hover,
+.soundy-window[data-theme="light"] .bottom-nav-dock :is(.dock-nav-btn, .dock-util-btn).active {
+  background-color: var(--light-control-hover);
+  color: var(--soundy-theme-text);
+}
+
+.soundy-window[data-theme="light"] :is(.main-card-surface, .top-player-dock, .mobile-floating-mini-player)
+  :is(.soundy-cover-loader-backdrop, .soundy-cover-placeholder-art) {
+  background: #e9ebee;
+}
+
+.soundy-window[data-theme="light"] :is(.main-card-surface, .top-player-dock, .mobile-floating-mini-player)
+  .soundy-cover-placeholder-art svg {
+  stroke: #777d87;
+}
+
+.soundy-window[data-theme="light"]:not([data-md3-loading]) .main-card-surface .soundy-cover-spinner-ring {
+  border-color: #22252b26;
+  border-top-color: var(--soundy-theme-accent);
+  box-shadow: none;
+}
+
+.soundy-window[data-theme="light"] .main-card-surface .soundy-cover-spinner-ring .soundy-loading-shape {
+  fill: var(--soundy-theme-accent);
+}

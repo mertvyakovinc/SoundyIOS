@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-search-vk-tracks"
+description = "Enables the search_vk_tracks command without any pre-configured scope."
+commands.allow = ["search_vk_tracks"]
+
+[[permission]]
+identifier = "deny-search-vk-tracks"
+description = "Denies the search_vk_tracks command without any pre-configured scope."
+commands.deny = ["search_vk_tracks"]

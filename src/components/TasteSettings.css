@@ -1,0 +1,303 @@
+/* Soundy Taste Profile & Wave Settings */
+
+.taste-settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+/* Quick Control Cards */
+.taste-controls-box {
+  background: color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 4%, var(--soundy-theme-card, #19191d));
+  border: 1px solid color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 8%, transparent);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taste-control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taste-control-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: color-mix(in srgb, var(--soundy-theme-text, #ffffff) 55%, transparent);
+}
+
+.taste-pills-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.taste-pill-btn {
+  border: 1px solid color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 12%, transparent);
+  background: color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 6%, transparent);
+  color: var(--soundy-theme-text, #e2e2e2);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.taste-pill-btn:hover {
+  background: color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 12%, transparent);
+  color: #ffffff;
+}
+
+.taste-pill-btn[data-active="true"] {
+  background: var(--soundy-theme-accent, #ffffff);
+  color: var(--soundy-theme-window, #0a0a0e);
+  border-color: var(--soundy-theme-accent, #ffffff);
+  font-weight: 700;
+}
+
+/* Top Distribution Summary Bar */
+.taste-summary-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 3%, var(--soundy-theme-card, #16161a));
+  border: 1px solid color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 6%, transparent);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.taste-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--soundy-theme-text, #ffffff) 50%, transparent);
+}
+
+.taste-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taste-summary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.taste-summary-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.taste-summary-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--soundy-theme-accent, #ffffff);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.taste-summary-name {
+  color: var(--soundy-theme-text, #f0f0f0);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.taste-summary-pct {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soundy-theme-accent, #ffffff);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Taste Cards Stack */
+.taste-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-inline: 4px;
+}
+
+.taste-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--soundy-theme-text, #ffffff);
+}
+
+.taste-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taste-card {
+  background: color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 4%, var(--soundy-theme-card, #1c1c20));
+  border: 1px solid color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 8%, transparent);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.taste-card:hover {
+  border-color: color-mix(in srgb, var(--soundy-theme-accent, #ffffff) 14%, transparent);
+}
+
+.taste-card-top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* 2x2 Collage Art */
+.taste-card-art-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111114;
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+}
+
+.taste-card-art-single {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.taste-card-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.taste-card-art-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 18px;
+}
+
+/* Info Column */
+.taste-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.taste-card-percentage {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--soundy-theme-accent, #ffffff);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+.taste-card-artists {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soundy-theme-text, #eeeeee);
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.taste-card-subtitle {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--soundy-theme-text, #ffffff) 45%, transparent);
+}
+
+/* Segmented 4-way Button Control */
+.taste-segmented-control {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 3px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.taste-segmented-btn {
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--soundy-theme-text, #ffffff) 65%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 7px 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taste-segmented-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* Active Segment Variations */
+.taste-segmented-btn[data-state="more"][data-active="true"] {
+  background: var(--soundy-theme-accent, #ffffff);
+  color: var(--soundy-theme-window, #0a0a0e);
+  font-weight: 700;
+}
+
+.taste-segmented-btn[data-state="normal"][data-active="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.taste-segmented-btn[data-state="less"][data-active="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.taste-segmented-btn[data-state="never"][data-active="true"] {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  font-weight: 700;
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-start-audio-relay"
+description = "Enables the start_audio_relay command without any pre-configured scope."
+commands.allow = ["start_audio_relay"]
+
+[[permission]]
+identifier = "deny-start-audio-relay"
+description = "Denies the start_audio_relay command without any pre-configured scope."
+commands.deny = ["start_audio_relay"]

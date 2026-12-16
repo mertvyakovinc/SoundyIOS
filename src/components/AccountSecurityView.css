@@ -1,0 +1,99 @@
+.account-security {
+  gap: 20px;
+}
+
+.account-security :is(h3, p, ul) {
+  margin: 0;
+}
+
+.account-security h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.account-security-row,
+.account-security-form {
+  background: var(--dialog-field, #252525);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.account-security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.account-security-row + .account-security-row {
+  margin-top: 4px;
+}
+
+.account-security-row strong,
+.account-security-row small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.account-security-row small,
+.account-security-form p {
+  color: var(--dialog-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.account-security-form {
+  display: grid;
+  gap: 10px;
+}
+
+.account-security-form h3 {
+  margin: 0;
+}
+
+.account-security-form .account-security-row {
+  padding: 0;
+}
+
+.account-security-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.account-security-form code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.account-security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.account-security-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 6px 12px;
+  font-size: 13px;
+}
+
+.account-security :is(.account-security-codes, .account-security-sessions) {
+  padding: 0;
+  list-style: none;
+}
+
+.account-security-sessions + :is(button, .account-security-form) {
+  margin-top: 8px;
+}
+
+.account-security button {
+  min-height: 40px;
+}
+
+[data-handheld] .account-security button {
+  min-height: 44px;
+}
