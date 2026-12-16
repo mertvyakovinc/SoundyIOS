@@ -33,7 +33,17 @@ jobs:
         run: npx vite build --base=./
 
       - name: Initialize Tauri iOS project
-        run: npx tauri ios init --ci
+        run: |
+          npx tauri ios init --ci
+          PBX=$(find src-tauri/gen/apple -name "project.pbxproj" | head -n 1)
+          echo "Patching signing in $PBX"
+          python3 -c '
+          import sys
+          p = sys.argv[1]
+          s = open(p).read()
+          s = s.replace("CODE_SIGN_STYLE = Automatic;", "CODE_SIGN_STYLE = Manual;\n\t\t\t\tCODE_SIGNING_ALLOWED = NO;\n\t\t\t\tCODE_SIGNING_REQUIRED = NO;\n\t\t\t\tCODE_SIGN_IDENTITY = \"\";")
+          open(p, "w").write(s)
+          ' "$PBX"
 
       - name: Configure iOS Info.plist (Background Audio + ATS + soundy://)
         run: |
@@ -57,11 +67,11 @@ jobs:
 
       - name: Build Rust iOS library & unsigned .app
         run: |
-          npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci -- CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO || true
+          npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci || true
           APP_PATH=$(find src-tauri/gen/apple ~/Library/Developer/Xcode/DerivedData -name "Soundy.app" -path "*iphoneos*" 2>/dev/null | head -n 1)
           if [ -z "$APP_PATH" ]; then
             echo "Soundy.app not found! Re-running tauri ios build to show error:"
-            npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci -- CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+            npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci
             exit 1
           fi
           echo "Found app at: $APP_PATH"
