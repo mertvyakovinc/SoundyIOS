@@ -55,27 +55,21 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string soundy" "$PLIST"
 
-      - name: Build Rust iOS library & archive unsigned .app
+      - name: Build Rust iOS library & unsigned .app
         run: |
-          npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci || true
-          XCPROJ=$(find src-tauri/gen/apple -maxdepth 2 -name "*.xcodeproj" | head -n 1)
-          SCHEME=$(xcodebuild -list -project "$XCPROJ" | awk '/Schemes:/{flag=1;next} flag && NF{print $1;exit}')
-          echo "Archiving $XCPROJ scheme=$SCHEME"
-          xcodebuild archive \
-            -project "$XCPROJ" \
-            -scheme "$SCHEME" \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination "generic/platform=iOS" \
-            -archivePath build/Soundy.xcarchive \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
+          npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci -- CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO || true
+          APP_PATH=$(find src-tauri/gen/apple ~/Library/Developer/Xcode/DerivedData -name "Soundy.app" -path "*iphoneos*" 2>/dev/null | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Soundy.app not found! Re-running tauri ios build to show error:"
+            npx tauri ios build --config src-tauri/tauri.ios.conf.json --ci -- CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+            exit 1
+          fi
+          echo "Found app at: $APP_PATH"
 
       - name: Package unsigned .ipa for AltStore
         run: |
           mkdir -p build/ipa/Payload
-          APP_PATH=$(find build/Soundy.xcarchive/Products/Applications -maxdepth 1 -name "*.app" | head -n 1)
+          APP_PATH=$(find src-tauri/gen/apple ~/Library/Developer/Xcode/DerivedData -name "Soundy.app" -path "*iphoneos*" 2>/dev/null | head -n 1)
           cp -R "$APP_PATH" build/ipa/Payload/
           cd build/ipa
           zip -qry ../Soundy-unsigned.ipa Payload
